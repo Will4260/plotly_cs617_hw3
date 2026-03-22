@@ -1,0 +1,110 @@
+<html>
+<head>
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+</head>
+<body>
+
+<h2>How Different Crimes Follow Different Time Patterns</h2>
+
+<p>
+  These two charts compare four Boston crime types across time. The first chart shows how they vary by hour of day, and the second shows how they vary across the week.
+</p>
+
+<div id="chart1"></div>
+<div id="chart2"></div>
+
+<script>
+  var hours = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23];
+
+  var larceny_hour = [79, 14, 10, 5, 5, 4, 9, 14, 16, 31, 27, 43, 64, 51, 50, 59, 63, 60, 45, 35, 24, 20, 8, 9];
+  var drugs_hour = [78, 6, 5, 2, 1, 2, 4, 58, 20, 27, 48, 55, 71, 61, 56, 38, 63, 79, 69, 47, 35, 19, 7, 2];
+  var burglary_hour = [23, 9, 8, 5, 6, 5, 3, 8, 11, 12, 10, 6, 14, 12, 12, 11, 15, 7, 11, 8, 12, 14, 10, 12];
+  var accident_hour = [41, 21, 20, 13, 11, 14, 25, 22, 27, 21, 34, 45, 43, 32, 42, 40, 53, 48, 37, 28, 28, 26, 20, 33];
+
+  var trace1 = {
+    x: hours,
+    y: larceny_hour,
+    mode: "lines",
+    name: "Larceny"
+  };
+
+  var trace2 = {
+    x: hours,
+    y: drugs_hour,
+    mode: "lines",
+    name: "Drugs"
+  };
+
+  var trace3 = {
+    x: hours,
+    y: burglary_hour,
+    mode: "lines",
+    name: "Burglary"
+  };
+
+  var trace4 = {
+    x: hours,
+    y: accident_hour,
+    mode: "lines",
+    name: "Accident"
+  };
+
+  var data1 = [trace1, trace2, trace3, trace4];
+
+  var layout1 = {
+    title: "How Crime Types Vary by Hour of the Day",
+    xaxis: { title: "Hour of Day" },
+    yaxis: { title: "Number of Incidents" }
+  };
+
+  Plotly.newPlot("chart1", data1, layout1);
+
+  var days = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
+
+  var burglary_day = [43, 34, 25, 41, 33, 36, 32];
+  var drugs_day = [164, 166, 136, 128, 119, 86, 54];
+  var larceny_day = [93, 116, 106, 95, 102, 133, 100];
+  var accident_day = [105, 95, 100, 96, 105, 112, 111];
+
+  var bar1 = {
+    x: days,
+    y: larceny_day,
+    type: "bar",
+    name: "Larceny"
+  };
+
+  var bar2 = {
+    x: days,
+    y: drugs_day,
+    type: "bar",
+    name: "Drugs"
+  };
+
+  var bar3 = {
+    x: days,
+    y: burglary_day,
+    type: "bar",
+    name: "Burglary"
+  };
+
+  var bar4 = {
+    x: days,
+    y: accident_day,
+    type: "bar",
+    name: "Accident"
+  };
+
+  var data2 = [bar1, bar2, bar3, bar4];
+
+  var layout2 = {
+    title: "How Crime Types Vary by Day of the Week",
+    barmode: "group",
+    xaxis: { title: "Day of Week" },
+    yaxis: { title: "Number of Incidents" }
+  };
+
+  Plotly.newPlot("chart2", data2, layout2);
+</script>
+
+</body>
+</html>
